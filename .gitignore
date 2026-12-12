@@ -9,6 +9,7 @@ hs_err_pid*
 # Frontend dependencies & build artifacts
 frontend/node_modules/
 frontend/dist/
+frontend/*.tsbuildinfo
 node_modules/
 npm-debug.log*
 
