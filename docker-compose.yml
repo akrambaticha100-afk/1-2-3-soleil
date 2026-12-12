@@ -1,0 +1,13 @@
+services:
+  soleil-atelier:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - soleil_data:/srv/soleil/data
+    environment:
+      - PORT=8080
+    restart: unless-stopped
+
+volumes:
+  soleil_data:

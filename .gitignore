@@ -1,0 +1,20 @@
+# Java compiled classes & runtime data
+*.class
+backend/out/
+backend/data/
+data/
+*.jar
+hs_err_pid*
+
+# Frontend dependencies & build artifacts
+frontend/node_modules/
+frontend/dist/
+node_modules/
+npm-debug.log*
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

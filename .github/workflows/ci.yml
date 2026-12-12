@@ -1,0 +1,56 @@
+name: 1-2-3-Soleil Full-Stack CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-java:
+    name: Java 25 Engine & HTTP Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Compile Backend & Console Edition
+        run: |
+          mkdir -p backend/out/classes
+          find backend/src -name "*.java" > sources.txt
+          javac -encoding UTF-8 -d backend/out/classes @sources.txt
+          javac -encoding UTF-8 -d backend/out/classes SudokuConsole.java
+
+      - name: Run Backend Test Suite & Console Demo
+        run: |
+          java -cp backend/out/classes com.soleil.BackendTestRunner
+          java -cp backend/out/classes SudokuConsole --demo
+
+  frontend-web:
+    name: React 19 + TypeScript Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck & Production Build
+        run: |
+          npm run typecheck
+          npm run build
